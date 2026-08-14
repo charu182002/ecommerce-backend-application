@@ -1,6 +1,6 @@
 # E-Commerce Backend
 
-A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JWT authentication, role-based authorization, Redis caching, product management, order processing, Apache Kafka integration with email notifications, Swagger API documentation, Docker support, MySQL database integration, and JUnit testing.
+A RESTful E-Commerce Backend built using Spring Boot that provides secure JWT authentication, role-based authorization, Redis caching, product management, order processing, Apache Kafka integration with email notifications, Swagger API documentation, Docker support, MySQL database integration, and JUnit testing.
 
 ---
 
@@ -62,7 +62,6 @@ A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JW
 
 ## Project Structure
 
-```text
 src
 ├── controller
 ├── dto
@@ -77,3 +76,241 @@ src
 ├── test
 │   └── ProductServiceTest
 └── resources
+
+---
+
+## REST APIs
+
+### Authentication
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/auth/register | Register a new user |
+| POST | /api/auth/login | Authenticate user and generate JWT |
+
+---
+
+### Products
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /api/products | Public |
+| GET | /api/products/{id} | Public |
+| GET | /api/products/search | Public |
+| POST | /api/products | ADMIN |
+| PUT | /api/products/{id} | ADMIN |
+| DELETE | /api/products/{id} | ADMIN |
+
+---
+
+### Product Reviews
+
+| Method | Endpoint |
+|--------|----------|
+| POST | /api/products/review |
+
+---
+
+### Orders
+
+| Method | Endpoint |
+|--------|----------|
+| POST | /api/orders |
+| GET | /api/orders/{orderNo} |
+
+---
+
+## Role-Based Access
+
+| User Role | Permissions |
+|-----------|-------------|
+| Public | Register, Login, View Products, Search Products |
+| USER | Place Orders, Add Product Reviews |
+| ADMIN | Create Products, Update Products, Delete Products |
+
+---
+
+## Kafka Event Flow
+
+Create Order
+     │
+     ▼
+Save Order in MySQL
+     │
+     ▼
+Publish OrderCreated Event to Kafka
+     │
+     ▼
+Kafka Consumer Receives Event
+     │
+     ▼
+Send Email Notification
+
+---
+
+## Redis Cache Flow
+
+Client Request
+      │
+      ▼
+Check Redis Cache
+      │
+ ┌────┴────┐
+ │         │
+Hit       Miss
+ │         │
+ ▼         ▼
+Return   Fetch from MySQL
+Data         │
+             ▼
+      Store in Redis
+             │
+             ▼
+      Return Response
+
+---
+
+## Running the Project
+
+### Prerequisites
+
+- Java 17
+- Maven
+- Docker
+- Docker Compose
+- MySQL
+- Redis
+
+---
+
+### Clone the Repository
+
+git clone https://github.com/charu182002/ecommerce-backend.git
+cd ecommerce-backend
+
+---
+
+## Docker
+
+The project includes Docker and Docker Compose configuration to run the Spring Boot application and its required services.
+
+### Start all Services
+
+docker-compose up -d
+
+### Build Docker Image
+
+docker build -t ecart .
+
+### Run Docker Container
+
+docker run -p 8080:8080 ecart
+
+---
+
+### Configure Database
+
+Update your configuration in:
+
+src/main/resources/application.properties
+
+Example:
+
+spring.datasource.url=jdbc:mysql://localhost:3306/ecart
+spring.datasource.username=root
+spring.datasource.password=root
+
+spring.data.redis.host=localhost
+spring.data.redis.port=6379
+
+spring.kafka.bootstrap-servers=localhost:9092
+
+---
+
+### Build the Project
+
+mvn clean install
+
+---
+
+### Run the Application
+
+mvn spring-boot:run
+
+Application URL:
+
+http://localhost:8080
+
+---
+
+## Swagger Documentation
+
+Open:
+
+http://localhost:8080/swagger-ui/index.html
+
+Swagger provides interactive documentation for all REST APIs.
+
+---
+
+## JWT Authentication
+
+Protected APIs require a JWT access token.
+
+Example:
+
+Authorization: Bearer <JWT_TOKEN>
+
+---
+
+## Unit Testing
+
+The project includes unit tests for the service layer using JUnit 5 and Mockito.
+
+### Covered Components
+
+- ProductService
+- CRUD operation testing
+- Repository mocking using Mockito
+- Service layer validation
+
+Run all tests:
+
+mvn test
+
+---
+
+## Technologies Demonstrated
+
+- RESTful API Development
+- Layered Architecture
+- DTO Mapping
+- Spring Data JPA
+- Dynamic Search using JPA Specifications
+- Pagination
+- Bean Validation
+- JWT Authentication
+- Spring Security
+- Role-Based Authorization
+- Apache Kafka Messaging
+- Event-Driven Email Notifications
+- Redis Caching with Spring Cache
+- Unit Testing using JUnit 5 & Mockito
+- Docker & Docker Compose
+- Swagger/OpenAPI Documentation
+- MySQL Integration
+- Database Indexing for Query Optimization
+
+---
+
+## Author
+
+Charumathi P
+
+Java Backend Developer
+
+LinkedIn
+https://www.linkedin.com/in/charumathi-p-a167b221b
+
+GitHub
+https://github.com/charu182002
