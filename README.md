@@ -1,6 +1,6 @@
 # E-Commerce Backend
 
-A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JWT authentication, role-based authorization, Redis caching, product management, order processing, Apache Kafka integration, Swagger API documentation, Docker support, MySQL database integration, and JUnit testing.
+A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JWT authentication, role-based authorization, Redis caching, product management, order processing, Apache Kafka integration with email notifications, Swagger API documentation, Docker support, MySQL database integration, and JUnit testing.
 
 ---
 
@@ -14,6 +14,7 @@ A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JW
 - Product Review APIs
 - Order Processing APIs
 - Apache Kafka Producer & Consumer
+- Email Notifications for Order Events
 - Redis Caching
 - Unit Testing with JUnit & Mockito
 - Swagger/OpenAPI Documentation
@@ -143,6 +144,9 @@ Publish Event to Kafka
      │
      ▼
 Kafka Consumer Receives Event
+     │
+     ▼
+Send Email Notification
      │
      ▼
 Logs Order Created Message
@@ -321,6 +325,7 @@ mvn test
 - Spring Security
 - Role-Based Authorization
 - Apache Kafka Messaging
+- Event-Driven Email Notifications
 - Redis Caching with Spring Cache
 - Unit Testing using JUnit 5 & Mockito
 - Docker & Docker Compose
