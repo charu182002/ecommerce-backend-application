@@ -1,6 +1,8 @@
 package com.ecommerce.ecart.dto;
 
-public class ProductImageDto {
+import java.io.Serializable;
+
+public class ProductImageDto implements Serializable{
        private String url;
 
 	public String getUrl() {

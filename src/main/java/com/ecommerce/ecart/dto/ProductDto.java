@@ -1,11 +1,9 @@
 package com.ecommerce.ecart.dto;
 
+import java.io.Serializable;
 import java.util.List;
 
-import com.ecommerce.ecart.entity.ProductImage;
-import com.ecommerce.ecart.entity.ProductReview;
-
-public class ProductDto {
+public class ProductDto implements Serializable{
 
      private Long id;
 	

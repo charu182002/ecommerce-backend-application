@@ -20,8 +20,11 @@ public class Order {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 	
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-	@JoinColumn(name = "order_id")
+	 @OneToMany(
+		        mappedBy = "order",
+		        cascade = CascadeType.ALL,
+		        orphanRemoval = true
+		    )
 	private List<OrderItem> orderItems = new ArrayList<OrderItem>();
 	
 	private Double totalItemAmount;

@@ -1,6 +1,8 @@
 package com.ecommerce.ecart.dto;
 
-public class OrderCreated {
+import java.io.Serializable;
+
+public class OrderCreated implements Serializable{
 
 	private String orderNo;
 

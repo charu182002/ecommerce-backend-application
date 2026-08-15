@@ -1,6 +1,8 @@
 package com.ecommerce.ecart.dto;
 
-public class OrderItemDto {
+import java.io.Serializable;
+
+public class OrderItemDto implements Serializable {
       
 	private String name;
 	private Integer quantity;

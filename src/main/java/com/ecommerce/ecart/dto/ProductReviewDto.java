@@ -1,9 +1,11 @@
 package com.ecommerce.ecart.dto;
 
+import java.io.Serializable;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public class ProductReviewDto {
+public class ProductReviewDto implements Serializable{
 	
 	   @NotNull(message = "Product ID is required")
        private Long productId;
