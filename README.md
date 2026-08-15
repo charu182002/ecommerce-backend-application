@@ -1,6 +1,6 @@
 # E-Commerce Backend
 
-A RESTful E-Commerce Backend built using Spring Boot that provides secure JWT authentication, role-based authorization, Redis caching, product management, order processing, Apache Kafka integration with email notifications, Swagger API documentation, Docker support, MySQL database integration, and JUnit testing.
+A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JWT authentication, role-based authorization, Redis caching, product management, order processing, Apache Kafka integration, Swagger API documentation, Docker support, MySQL database integration, and JUnit testing.
 
 ---
 
@@ -14,7 +14,6 @@ A RESTful E-Commerce Backend built using Spring Boot that provides secure JWT au
 - Product Review APIs
 - Order Processing APIs
 - Apache Kafka Producer & Consumer
-- Email Notifications for Order Events
 - Redis Caching
 - Unit Testing with JUnit & Mockito
 - Swagger/OpenAPI Documentation
@@ -42,7 +41,6 @@ A RESTful E-Commerce Backend built using Spring Boot that provides secure JWT au
 
 ### Messaging
 - Apache Kafka
-- Spring Mail
 
 ### Testing
 - JUnit 5
@@ -62,6 +60,7 @@ A RESTful E-Commerce Backend built using Spring Boot that provides secure JWT au
 
 ## Project Structure
 
+```text
 src
 ├── controller
 ├── dto
@@ -76,6 +75,7 @@ src
 ├── test
 │   └── ProductServiceTest
 └── resources
+```
 
 ---
 
@@ -85,8 +85,8 @@ src
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/auth/register | Register a new user |
-| POST | /api/auth/login | Authenticate user and generate JWT |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate user and generate JWT |
 
 ---
 
@@ -94,12 +94,12 @@ src
 
 | Method | Endpoint | Access |
 |--------|----------|--------|
-| GET | /api/products | Public |
-| GET | /api/products/{id} | Public |
-| GET | /api/products/search | Public |
-| POST | /api/products | ADMIN |
-| PUT | /api/products/{id} | ADMIN |
-| DELETE | /api/products/{id} | ADMIN |
+| GET | `/api/products` | Public |
+| GET | `/api/products/{id}` | Public |
+| GET | `/api/products/search` | Public |
+| POST | `/api/products` | ADMIN |
+| PUT | `/api/products/{id}` | ADMIN |
+| DELETE | `/api/products/{id}` | ADMIN |
 
 ---
 
@@ -107,7 +107,7 @@ src
 
 | Method | Endpoint |
 |--------|----------|
-| POST | /api/products/review |
+| POST | `/api/products/review` |
 
 ---
 
@@ -115,8 +115,8 @@ src
 
 | Method | Endpoint |
 |--------|----------|
-| POST | /api/orders |
-| GET | /api/orders/{orderNo} |
+| POST | `/api/orders` |
+| GET | `/api/orders/{orderNo}` |
 
 ---
 
@@ -132,24 +132,27 @@ src
 
 ## Kafka Event Flow
 
+```text
 Create Order
      │
      ▼
 Save Order in MySQL
      │
      ▼
-Publish OrderCreated Event to Kafka
+Publish Event to Kafka
      │
      ▼
 Kafka Consumer Receives Event
      │
      ▼
-Send Email Notification
+Logs Order Created Message
+```
 
 ---
 
 ## Redis Cache Flow
 
+```text
 Client Request
       │
       ▼
@@ -167,6 +170,7 @@ Data         │
              │
              ▼
       Return Response
+```
 
 ---
 
@@ -185,8 +189,10 @@ Data         │
 
 ### Clone the Repository
 
+```bash
 git clone https://github.com/charu182002/ecommerce-backend.git
 cd ecommerce-backend
+```
 
 ---
 
@@ -196,15 +202,21 @@ The project includes Docker and Docker Compose configuration to run the Spring B
 
 ### Start all Services
 
+```bash
 docker-compose up -d
+```
 
 ### Build Docker Image
 
+```bash
 docker build -t ecart .
+```
 
 ### Run Docker Container
 
+```bash
 docker run -p 8080:8080 ecart
+```
 
 ---
 
@@ -212,10 +224,13 @@ docker run -p 8080:8080 ecart
 
 Update your configuration in:
 
+```
 src/main/resources/application.properties
+```
 
 Example:
 
+```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/ecart
 spring.datasource.username=root
 spring.datasource.password=root
@@ -224,22 +239,29 @@ spring.data.redis.host=localhost
 spring.data.redis.port=6379
 
 spring.kafka.bootstrap-servers=localhost:9092
+```
 
 ---
 
 ### Build the Project
 
+```bash
 mvn clean install
+```
 
 ---
 
 ### Run the Application
 
+```bash
 mvn spring-boot:run
+```
 
 Application URL:
 
+```
 http://localhost:8080
+```
 
 ---
 
@@ -247,7 +269,9 @@ http://localhost:8080
 
 Open:
 
+```
 http://localhost:8080/swagger-ui/index.html
+```
 
 Swagger provides interactive documentation for all REST APIs.
 
@@ -259,13 +283,15 @@ Protected APIs require a JWT access token.
 
 Example:
 
+```http
 Authorization: Bearer <JWT_TOKEN>
+```
 
 ---
 
 ## Unit Testing
 
-The project includes unit tests for the service layer using JUnit 5 and Mockito.
+The project includes unit tests for the service layer using **JUnit 5** and **Mockito**.
 
 ### Covered Components
 
@@ -276,7 +302,9 @@ The project includes unit tests for the service layer using JUnit 5 and Mockito.
 
 Run all tests:
 
+```bash
 mvn test
+```
 
 ---
 
@@ -293,7 +321,6 @@ mvn test
 - Spring Security
 - Role-Based Authorization
 - Apache Kafka Messaging
-- Event-Driven Email Notifications
 - Redis Caching with Spring Cache
 - Unit Testing using JUnit 5 & Mockito
 - Docker & Docker Compose
@@ -305,12 +332,12 @@ mvn test
 
 ## Author
 
-Charumathi P
+**Charumathi P**
 
 Java Backend Developer
 
-LinkedIn
+**LinkedIn**  
 https://www.linkedin.com/in/charumathi-p-a167b221b
 
-GitHub
+**GitHub**  
 https://github.com/charu182002
