@@ -16,4 +16,4 @@ public class KafkaProducerService {
         kafkaTemplate.send("order-topic", message);
         System.out.println("Message Published : " + message);
     }
-}
+} 

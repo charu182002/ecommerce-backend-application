@@ -19,7 +19,7 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(SECRET.getBytes());
     }
 
-    // Generate Token
+    // Generate Token 
     public String generateToken(String username, String role) {
 
         return Jwts.builder()

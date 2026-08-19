@@ -1,6 +1,7 @@
 package com.ecommerce.ecart.service;
 
 import java.util.HashMap;
+import com.ecommerce.ecart.exception.ResourceNotFoundException;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -92,7 +93,7 @@ public class ProductService {
 
         return productRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Product not found with id " + id));
+                        new ResourceNotFoundException("Product not found with id " + id));
     }
 
     public List<Product> searchProducts(String category,
@@ -114,7 +115,7 @@ public class ProductService {
 
         Product product = productRepository.findById(reviewDto.getProductId())
                 .orElseThrow(() ->
-                        new RuntimeException("Product not found"));
+                        new ResourceNotFoundException("Product not found"));
 
         ProductReview review = new ProductReview();
 
@@ -144,7 +145,7 @@ public class ProductService {
 
         Product product = productRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Product not found with id " + id));
+                        new ResourceNotFoundException("Product not found with id " + id));
 
         product.setName(updatedProduct.getName());
         product.setDescription(updatedProduct.getDescription());
@@ -166,7 +167,7 @@ public class ProductService {
 
         Product product = productRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Product not found with id " + id));
+                        new ResourceNotFoundException("Product not found with id " + id));
 
         productRepository.delete(product);
     }
