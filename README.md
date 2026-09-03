@@ -13,6 +13,7 @@ A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JW
 - Pagination Support
 - Product Review APIs
 - Order Processing APIs
+- Idempotent Order Creation
 - Apache Kafka Producer & Consumer
 - Email Notifications for Order Events
 - Redis Caching
