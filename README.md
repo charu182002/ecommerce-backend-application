@@ -121,6 +121,12 @@ src
 | GET | `/api/orders/{orderNo}` |
 
 ---
+### Idempotent Order Creation
+
+Order creation supports idempotency using a unique `Idempotency-Key` request header.
+
+```http
+Idempotency-Key: test-123
 
 ## Role-Based Access
 
