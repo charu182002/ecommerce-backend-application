@@ -1,6 +1,7 @@
 package com.ecommerce.ecart.entity;
 
 import java.util.ArrayList;
+import jakarta.persistence.Column;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -19,6 +20,9 @@ public class Order {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+	
+	@Column(unique = true, nullable = false)
+	private String idempotencyKey;
 	
 	 @OneToMany(
 		        mappedBy = "order",
@@ -69,6 +73,14 @@ public class Order {
 	}
 	public void setOrderNo(String orderNo) {
 		this.orderNo = orderNo;
+	}
+	
+	public String getIdempotencyKey() {
+	    return idempotencyKey;
+	}
+
+	public void setIdempotencyKey(String idempotencyKey) {
+	    this.idempotencyKey = idempotencyKey;
 	}
 	
 	

@@ -9,5 +9,7 @@ import com.ecommerce.ecart.entity.Order;
 public interface OrderRepository extends JpaRepository<Order, Long> {
 	
 	Optional<Order> findByOrderNo(String orderNo);
+	
+	Optional<Order> findByIdempotencyKey(String idempotencyKey);
 
 }

@@ -27,9 +27,25 @@ public class OrderService {
     @Autowired
     private KafkaProducerService kafkaProducerService;
 
-    public OrderCreated createOrder(CreateOrderRequest orderRequest) {
+    public OrderCreated createOrder(
+            CreateOrderRequest orderRequest,
+            String idempotencyKey) {
+
+        // Check if an order already exists with this idempotency key
+        Order existingOrder = orderRepo
+                .findByIdempotencyKey(idempotencyKey)
+                .orElse(null);
+
+        if (existingOrder != null) {
+            // Return the existing order instead of creating a duplicate
+            return new OrderCreated(existingOrder.getOrderNo());
+        }
 
         Order order = new Order();
+
+        // Store the idempotency key
+        order.setIdempotencyKey(idempotencyKey);
+
         order.setStatus("PENDING");
 
         double totalItemsAmount = 0;
@@ -76,7 +92,7 @@ public class OrderService {
     public Order getOrder(String orderNo) {
 
         return orderRepo.findByOrderNo(orderNo)
-                .orElseThrow(() -> new RuntimeException("No Order Found With Order No"));
-
+                .orElseThrow(() ->
+                        new RuntimeException("No Order Found With Order No"));
     }
 }
