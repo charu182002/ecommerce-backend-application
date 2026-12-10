@@ -57,7 +57,10 @@ A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JW
 ### Build Tool
 - Maven
 
-### Containerization
+### Cloud & Deployment
+- AWS EC2
+- Amazon S3
+- AWS IAM
 - Docker
 - Docker Compose
 
