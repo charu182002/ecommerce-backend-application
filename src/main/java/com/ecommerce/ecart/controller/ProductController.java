@@ -9,12 +9,22 @@ import org.springframework.web.bind.annotation.*;
 import com.ecommerce.ecart.entity.Product;
 import com.ecommerce.ecart.service.ProductService;
 
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import com.ecommerce.ecart.S3Service;
+
+import software.amazon.awssdk.services.s3.model.S3Exception;
+
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
 
     @Autowired
     private ProductService productService;
+    
+    @Autowired
+    private S3Service s3Service;
 
     // Get all products (Pagination)
     @GetMapping
@@ -62,6 +72,32 @@ public class ProductController {
     public String deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
         return "Product deleted successfully.";
+    }
+    
+ // Get product image from private S3 bucket
+    @GetMapping("/images/{filename}")
+    public ResponseEntity<byte[]> getProductImage(
+            @PathVariable String filename) {
+
+        if (!filename.matches("[0-9]+\\.jpg")) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        try {
+            String key = "products/" + filename;
+
+            byte[] image = s3Service.downloadImage(key);
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.IMAGE_JPEG)
+                    .body(image);
+
+        } catch (S3Exception e) {
+            if (e.statusCode() == 404) {
+                return ResponseEntity.notFound().build();
+            }
+            throw e;
+        }
     }
 }
 

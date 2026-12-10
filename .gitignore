@@ -36,3 +36,9 @@ build/
 ### Environment Variables ###
 .env
 .env.*
+
+### Temporary and local files ###
+.metadata/
+*.tar
+hs_err_pid*.log
+replay_pid*.log

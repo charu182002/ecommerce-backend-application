@@ -9,7 +9,7 @@ COPY --from=builder /build/target/ecart-0.0.1-SNAPSHOT.jar app.jar
 
 COPY ./src/main/resources/application-prod.properties /app/config/application-prod.properties
 
-COPY ./ .env /app
+#COPY ./.env /app
 ENV SPRING_CONFIG_LOCATION=/app/config/application-prod.properties
 ENV SPRING_PROFILES_ACTIVE=prod
 ENTRYPOINT ["java","-jar","app.jar"]

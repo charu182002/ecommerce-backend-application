@@ -79,8 +79,19 @@ public class ProductService {
 
         dto.setReviews(reviewDtos);
 
+//        List<ProductImageDto> imageDtos = product.getImages().stream()
+//                .map(image -> new ProductImageDto(image.getPublicId()))
+//                .collect(Collectors.toList());
+//
+//        dto.setImages(imageDtos);
+        
         List<ProductImageDto> imageDtos = product.getImages().stream()
-                .map(image -> new ProductImageDto(image.getPublicId()))
+                .map(image -> {
+                    String filename = image.getPublicId()
+                            .substring(image.getPublicId().lastIndexOf("/") + 1);
+
+                    return new ProductImageDto("/api/products/images/" + filename);
+                })
                 .collect(Collectors.toList());
 
         dto.setImages(imageDtos);
