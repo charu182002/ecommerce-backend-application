@@ -21,6 +21,9 @@ A RESTful E-Commerce Backend built using **Spring Boot** that provides secure JW
 - Swagger/OpenAPI Documentation
 - Docker Containerization
 - MySQL Database Integration
+- AWS EC2 Deployment
+- Amazon S3 Product Image/File Storage
+- Dockerized Cloud Deployment
 
 ---
 
@@ -318,6 +321,28 @@ mvn test
 ```
 
 ---
+
+## AWS Deployment
+
+Deployed the Spring Boot E-Commerce Backend on AWS EC2 using Docker and Docker Compose.
+
+### Amazon EC2
+- Deployed and ran the containerized Spring Boot application on an AWS EC2 instance.
+- Configured the application for cloud deployment.
+- Exposed REST APIs through the EC2 public IP.
+- Accessed Swagger UI for API documentation and testing.
+
+### Amazon S3
+- Integrated Amazon S3 for product image and file storage.
+- Configured S3 bucket access for uploading and retrieving product images/files.
+- Used the `Uploads/products` location for product-related uploads.
+
+### Deployment Technologies
+- AWS EC2
+- Amazon S3
+- AWS IAM
+- Docker
+- Docker Compose
 
 ## Technologies Demonstrated
 
